@@ -25,14 +25,16 @@ We constructed the first independent, zero-`sorry` Lean 4.31.0 (`mathlib v4.31.0
 
 Total machine-checked declarations audited: **26** (`0` `sorry`, `autoImplicit = false`, `relaxedAutoImplicit = false`, `-DwarningAsError=true`).
 
-## Specification Nuances Found & Formalization Refinements
+## Open Problems Encountered During Verification & Our Solutions
 
-During mechanization, two subtle specification details in pen-and-paper arguments were surfaced and formally tightened:
+During Lean 4 mechanization of LaBRADOR, two implicit pen-and-paper simplifications surfaced as formal verification obstacles and were resolved:
 
-1. **Implicit two-tier collision case split (`OuterInnerCommitment.lean`)**: Informal presentations summarize hierarchical Ajtai binding as "opening to distinct witnesses breaks Module-SIS," glossing over whether the collision occurs in the outer commitment to chunk digests or inside an individual inner chunk.
-   - **Our refinement**: We formalize the explicit disjunctive reduction (`two_tier_binding_reduction`), proving constructively that any distinct witness pair `(Z_1, T_1) ≠ (Z_2, T_2)` sharing an outer commitment yields either a nonzero outer SIS solution `T_1 - T_2` or an exact chunk index `idx` whose difference `Z_1 idx - Z_2 idx` lies in the inner SIS kernel with `2 B_z` norm bound.
-2. **Non-domain ring extraction of symmetric garbage polynomials (`RecursiveExtraction.lean`)**: Paper-level Vandermonde interpolation divides by challenge differences `(x_i - x_j)` when recovering folded witnesses and quadratic garbage coefficients `G_{i,j}`.
-   - **Our refinement**: We state and prove extraction over an arbitrary non-domain commutative ring `R` via explicit left-inverse witnesses (`labrador_two_challenge_witness_extract`, `labrador_garbage_three_challenge_extract`) alongside a concrete CRT zero-divisor witness (`crt_nonunit_challenge_obstruction`) delineating the exact invertibility precondition on the challenge space.
+1. **Implicit Two-Tier Collision Split in Hierarchical Ajtai Commitments ([`OuterInnerCommitment.lean`](VerifiedLabrador/OuterInnerCommitment.lean))**:
+   - **Open Problem During Verification**: Informal security arguments state concisely that "opening an outer commitment to two distinct witness vectors yields a short Module-SIS kernel vector," glossing over whether the collision occurs in the outer commitment over chunk digests `T` or inside a specific inner witness chunk `Z_i`.
+   - **Our Solution**: We formulate and prove the explicit constructive disjunctive reduction (`two_tier_binding_reduction`) together with the norm bound (`hierarchical_sis_norm_bound`), showing that any distinct pair `(Z_1, T_1) ≠ (Z_2, T_2)` sharing an outer commitment constructively produces either a nonzero outer SIS kernel vector `T_1 - T_2` or an explicit chunk index `idx` with `Z_1 idx - Z_2 idx` in the inner SIS kernel.
+2. **Non-Domain Cyclotomic Ring Obstruction in Garbage-Polynomial Extraction ([`RecursiveExtraction.lean`](VerifiedLabrador/RecursiveExtraction.lean))**:
+   - **Open Problem During Verification**: Recovering folded witnesses and symmetric quadratic garbage terms `G_{i,j}` via Vandermonde division fails over split cyclotomic rings whenever a challenge difference vanishes in even one CRT slot (`crt_nonunit_challenge_obstruction`).
+   - **Our Solution**: We prove division-free 2-challenge witness extraction (`labrador_two_challenge_witness_extract`) and 3-challenge quadratic garbage extraction (`labrador_garbage_three_challenge_extract`) over any `[CommRing R]` via explicit unit-difference witnesses.
 
 ## Scope
 
