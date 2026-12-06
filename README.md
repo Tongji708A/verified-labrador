@@ -4,6 +4,9 @@
 
 This repository contains an independent Lean 4 + [mathlib](https://github.com/leanprover-community/mathlib4) formalization of the core mathematical and cryptographic invariants of *LaBRADOR: Compact Proofs for R1CS from Module-SIS* by Ward Beullens and Gregor Seiler (CRYPTO 2023, [IACR ePrint 2022/1341](https://eprint.iacr.org/2022/1341)), pinned to **Lean 4.31.0** (`mathlib v4.31.0`).
 
+> [!NOTE]
+> **Disclaimer & Original Authors' Rights Notice**: All rights, intellectual property, cryptographic designs, protocol specifications, and academic credit for the underlying scheme belong exclusively to the original paper authors and their respective rightsholders. This repository is an independent, non-commercial academic effort that solely establishes a **reference formal verification** of selected mathematical invariants in Lean 4; it claims no ownership, endorsement, affiliation, or patent license over the original protocol, and is provided strictly "AS IS" without warranty of any kind.
+
 ## What We Accomplished
 
 We constructed the first independent, zero-`sorry` Lean 4.31.0 (`mathlib v4.31.0`) formalization of the algebraic commitment, projection, inner-product aggregation, and recursive extraction core of **LaBRADOR** (kernel trust level 0):
@@ -63,7 +66,7 @@ If you reference or build upon this mechanized Lean 4 formalization in academic 
 }
 ```
 
-## Attribution & License
+## Attribution, Disclaimer & License
 
-- **Lean 4 Formalization**: Hao Xu (College of Electronic and Information Engineering, Tongji University), released under the [MIT License](LICENSE).
-- **Original Protocol & Paper**: *LaBRADOR: Compact Proofs for R1CS from Module-SIS* by Ward Beullens and Gregor Seiler (CRYPTO 2023, [IACR ePrint 2022/1341](https://eprint.iacr.org/2022/1341)) (all credit for the cryptographic design belongs to the original paper authors; this repository is an independent mechanized verification artifact).
+- **Reference Formal Verification (Lean 4 Proof Scripts)**: Hao Xu (College of Electronic and Information Engineering, Tongji University), released under the [MIT License](LICENSE). The MIT License applies strictly to the independent Lean 4 proof scripts in this repository.
+- **Original Protocol & Rights Disclaimer**: *LaBRADOR: Compact Proofs for R1CS from Module-SIS* by Ward Beullens and Gregor Seiler (CRYPTO 2023, [IACR ePrint 2022/1341](https://eprint.iacr.org/2022/1341)). All rights (including intellectual property, specification, and any applicable patent rights) and academic credit in the underlying cryptographic scheme belong solely to the original authors and their respective rightsholders; this repository only establishes an independent reference formal verification for academic study.
